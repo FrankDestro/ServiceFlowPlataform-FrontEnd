@@ -188,7 +188,7 @@ function AtualizacaoTicket({ ticket }: Props) {
                 <form onSubmit={(e) => handleUpdateSubmmit(e, assignmentFormData)}>
                     <div className="upd-btn-save">
                         <Button text="Salvar Alterações" icon={faCheck}
-                            type="button" borderRadius="8px"
+                             type="submit" borderRadius="8px"
                             background="#0f766e"
                             hoverColor="#0d9488"
                             width="100%"
@@ -198,7 +198,7 @@ function AtualizacaoTicket({ ticket }: Props) {
                     <div className="upd-btn-reopen">
                         <Button text="Reabir Ticket"
                             icon={faExchange}
-                            type="button"
+                             type="submit"
                             borderRadius="8px"
                             hoverColor=""
                             className="ot-btn-cancel"

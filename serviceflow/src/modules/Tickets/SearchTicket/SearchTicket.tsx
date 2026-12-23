@@ -12,6 +12,8 @@ import * as solvingAreaService from "../service/solving-area";
 import * as TypeRequestService from "../service/type-request";
 import "./SearchTicket.css";
 import CustomDatePicker from "../../../components/form/CustomDatePicker/CustomDatePicker.tsx";
+import useSearchProfile from "../../Search-profile/hooks/userSearchProfile.ts";
+import SearchProfile from "../../Search-profile/SearchProfile.tsx";
 
 type Switches = {
     myTickets: boolean;
@@ -29,8 +31,8 @@ type Props = {
         typeRequestId: string;
         categoryTicketId: string;
         slaId: string;
-        initialDate: string,   
-        finalDate: string,     
+        initialDate: string,
+        finalDate: string,
         myTickets: boolean;
         myAreaTickets: boolean;
         assignedToMe: boolean;
@@ -44,6 +46,11 @@ function SearchTicket({ onSearch }: Props) {
     const [categories, setCategories] = useState<CategoryTicketDTO[]>([]);
     const [slaList, setSlaList] = useState<SLADTO[]>([]);
 
+    const { data: defaultProfile, isLoading } = useSearchProfile("TICKETS");
+
+
+    console.log("Perfil Default", defaultProfile?.descricao)
+
     const [filters, setFilters] = useState({
         ticketNumber: "",
         status: "",
@@ -52,8 +59,8 @@ function SearchTicket({ onSearch }: Props) {
         typeRequestId: "",
         categoryTicketId: "",
         slaId: "",
-        initialDate: "",  
-        finalDate: "",     
+        initialDate: "",
+        finalDate: "",
         sort: ""
     });
 
@@ -196,7 +203,7 @@ function SearchTicket({ onSearch }: Props) {
                             <CustomDatePicker
                                 value={filters.initialDate}
                                 onChange={(value) => setFilters(prev => ({ ...prev, initialDate: value }))}
-                                
+
                             />
                         </div>
                         <div className="group-search-date-register">
@@ -204,7 +211,7 @@ function SearchTicket({ onSearch }: Props) {
                             <CustomDatePicker
                                 value={filters.finalDate}
                                 onChange={(value) => setFilters(prev => ({ ...prev, finalDate: value }))}
-                                
+
                             />
                         </div>
                     </div>
@@ -247,26 +254,31 @@ function SearchTicket({ onSearch }: Props) {
                     </div>
 
                     {/* ── Botões ── */}
-                    <div className="group-search-button">
-                        <div className="kedb-filters">
-                            <Button
-                                text="Filtrar"
-                                icon={faFilter}
-                                background="#0f766e"
-                                hoverColor="#0d9488"
-                                type="submit"
-                                borderRadius="5px"
-                                size="small"
-                            />
-                            <div onClick={handleClearFilters}>
+
+                    <div className="search-footer">
+                        <SearchProfile modulo="TICKETS" />
+
+                        <div className="group-search-button">
+                            <div className="kedb-filters">
                                 <Button
-                                    text="Limpar"
-                                    icon={faEraser}
+                                    text="Filtrar"
+                                    icon={faFilter}
                                     background="#0f766e"
                                     hoverColor="#0d9488"
+                                    type="submit"
                                     borderRadius="5px"
                                     size="small"
                                 />
+                                <div onClick={handleClearFilters}>
+                                    <Button
+                                        text="Limpar"
+                                        icon={faEraser}
+                                        background="#0f766e"
+                                        hoverColor="#0d9488"
+                                        borderRadius="5px"
+                                        size="small"
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>

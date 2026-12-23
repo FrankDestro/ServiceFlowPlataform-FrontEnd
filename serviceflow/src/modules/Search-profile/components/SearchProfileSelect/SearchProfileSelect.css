@@ -1,0 +1,28 @@
+/* SearchProfileSelect.css */
+.spf-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.spf-label {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.spf-link {
+  padding: 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #185FA5;
+  cursor: pointer;
+}
+
+.spf-link:hover {
+  color: #0C447C;
+  text-decoration: underline;
+}

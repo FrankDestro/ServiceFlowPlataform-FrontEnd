@@ -68,6 +68,8 @@ export function useTicketUpdate(
         assignmentFormData: { categoryId: string, solvingAreaId: string, technicianId: string }) {
         e.preventDefault();
 
+        console.log("Estou aqui")
+
         // STATUS
         if (formDataStatus.status !== initialStatus) {
             const requiresReason = REQUIRES_REASON.includes(formDataStatus.status);
